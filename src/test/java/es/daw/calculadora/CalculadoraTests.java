@@ -2,9 +2,10 @@ package es.daw.calculadora;
 
 import java.util.Scanner;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
+
 import org.junit.jupiter.api.Test;
+import java.io.*;
 
 public class CalculadoraTests {
 
@@ -123,4 +124,17 @@ public class CalculadoraTests {
         double result = Calculadora.resta(2, 2);
         assertEquals(0.0, result);
     }
+
+    @Test
+    void testMostrarMensajeError() {
+    ByteArrayOutputStream salida = new ByteArrayOutputStream();
+    PrintStream original = System.out;
+    System.setOut(new PrintStream(salida));
+    try {
+        Calculadora.mostrarMensajeError("Algo falló");
+    } finally {
+        System.setOut(original);
+    }
+    assertTrue(salida.toString().contains("Error: Algo falló"));
+}
 }
