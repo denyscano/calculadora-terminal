@@ -111,4 +111,16 @@ public class CalculadoraTests {
         double resultado = Calculadora.librasAKilogramos(22.0462);
         assertEquals(10, resultado, 0.1);
     }
+
+    @Test
+    public void testSumar() {
+        double result = Calculadora.suma(2, 2);
+        assertEquals(4.0, result);
+    }
+
+    @Test
+    public void testRestar() {
+        double result = Calculadora.resta(2, 2);
+        assertEquals(0.0, result);
+    }
 }
