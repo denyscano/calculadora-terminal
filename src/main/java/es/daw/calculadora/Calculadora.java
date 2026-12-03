@@ -8,6 +8,9 @@ public class Calculadora {
     public static final String FONDO_BLANCO = "\u001B[47m";
     public static final String RESET = "\u001B[0m";
 
+    public static final double KM_A_MILLAS = 1.60934;
+    public static final double LIBRAS_POR_KILOGRAMOS = 2.20462;
+
     private static final String[] OPERACIONES = {
         "1. Sumar",
         "2. Restar",
@@ -27,12 +30,9 @@ public class Calculadora {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         int opcion = 0;
-        double primero = 0;
-        double segundo = 0;
-        double resultado = 0;
 
         do {
-
+            double resultado = 0;
             System.out.println();
             System.out.println("======================================");
             System.out.println("|       CALCULADORA SUPER TOTAL      |");
@@ -46,88 +46,94 @@ public class Calculadora {
             System.out.println();
 
             try {
+
                 opcion = leerEntero(teclado, "Elige una opcion: ");
 
                 switch (opcion) {
-                    case 1:
-                        primero = leerDoble(teclado, "Escribe el primer numero: ");
-                        segundo = leerDoble(teclado, "Escribe el segundo numero: ");
+                    case 1 -> {
+                        double primero = leerDoble(teclado, "Escribe el primer numero: ");
+                        double segundo = leerDoble(teclado, "Escribe el segundo numero: ");
                         resultado = suma(primero, segundo);
                         System.out.println("El resultado de la suma es: " + resultado);
-                        break;
-                    case 2:
-                        primero = leerDoble(teclado, "Escribe el primer numero: ");
-                        segundo = leerDoble(teclado, "Escribe el segundo numero: ");
+                    }
+                    case 2 -> {
+                        double primero = leerDoble(teclado, "Escribe el primer numero: ");
+                        double segundo = leerDoble(teclado, "Escribe el segundo numero: ");
                         resultado = resta(primero, segundo);
                         System.out.println("El resultado de la resta es: " + resultado);
-                        break;
-                    case 3:
-                        primero = leerDoble(teclado, "Escribe el primer numero: ");
-                        segundo = leerDoble(teclado, "Escribe el segundo numero: ");
+                    }
+                    case 3 -> {
+                        double primero = leerDoble(teclado, "Escribe el primer numero: ");
+                        double segundo = leerDoble(teclado, "Escribe el segundo numero: ");
                         resultado = multiplicacion(primero, segundo);
                         System.out.println("El resultado de la multiplicacion es: " + resultado);
-                        break;
-                    case 4:
-                        primero = leerDoble(teclado, "Escribe el primer numero: ");
-                        segundo = leerDoble(teclado, "Escribe el segundo numero: ");
+                    }
+                    case 4 -> {
+                        double primero = leerDoble(teclado, "Escribe el primer numero: ");
+                        double segundo = leerDoble(teclado, "Escribe el segundo numero: ");
                         resultado = division(primero, segundo);
                         System.out.println("El resultado de la division es: " + resultado);
-                        break;
-                    case 5:
-                        primero = leerDoble(teclado, "Escribe la base: ");
-                        segundo = leerDoble(teclado, "Escribe el exponente: ");
+                    }
+                    case 5 -> {
+                        double primero = leerDoble(teclado, "Escribe la base: ");
+                        double segundo = leerDoble(teclado, "Escribe el exponente: ");
                         resultado = potencia(primero, segundo);
                         System.out.println("El resultado de la potencia es: " + resultado);
-                        break;
-                    case 6:
-                        primero = leerDoble(teclado, "Escribe el valor: ");
+                    }
+                    case 6 -> {
+                        double primero = leerDoble(teclado, "Escribe el valor: ");
                         resultado = raizCuadrada(primero);
                         System.out.println("La raiz es: " + resultado);
-                        break;
-                    case 7:
-                        primero = leerDoble(teclado, "Escribe el valor: ");
+                    }
+                    case 7 -> {
+                        double primero = leerDoble(teclado, "Escribe el valor: ");
                         resultado = seno(primero);
                         System.out.println("El seno de " + primero + " grados es " + resultado);
-                        break;
-                    case 8:
-                        primero = leerDoble(teclado, "Escribe el valor: ");
+                    }
+                    case 8 -> {
+                        double primero = leerDoble(teclado, "Escribe el valor: ");
                         resultado = coseno(primero);
                         System.out.println("El coseno de " + primero + " grados es " + resultado);
-                        break;
-                    case 9:
-                        primero = leerDoble(teclado, "Escribe el valor: ");
+                    }
+                    case 9 -> {
+                        double primero = leerDoble(teclado, "Escribe el valor: ");
                         resultado = celsiusAFahrenheit(primero);
                         System.out.println("La temperatura en Fahrenheit es: " + resultado);
-                        break;
-                    case 10:
-                        primero = leerDoble(teclado, "Escribe el valor: ");
+                    }
+                    case 10 -> {
+                        double primero = leerDoble(teclado, "Escribe el valor: ");
                         resultado = fahrenheitACelsius(primero);
                         System.out.println("La temperatura en Celsius es: " + resultado);
-                        break;
-                    case 11:
-                        primero = leerDoble(teclado, "Escribe el valor: ");
+                    }
+                    case 11 -> {
+                        double primero = leerDoble(teclado, "Escribe el valor: ");
                         resultado = kilometrosAMillas(primero);
                         System.out.println("La distancia en millas es: " + resultado);
-                        break;
-                    case 12:
-                        primero = leerDoble(teclado, "Escribe el valor: ");
+                    }
+                    case 12 -> {
+                        double primero = leerDoble(teclado, "Escribe el valor: ");
                         resultado = millasAKilometros(primero);
                         System.out.println("La distancia en kilometros es: " + resultado);
-                        break;
-                    case 13:
-                        primero = leerDoble(teclado, "Escribe el valor: ");
+                    }
+                    case 13 -> {
+                        double primero = leerDoble(teclado, "Escribe el valor: ");
                         resultado = kilogramosALibras(primero);
                         System.out.println("El peso en libras es: " + resultado);
-                        break;
-                    case 14:
-                        primero = leerDoble(teclado, "Escribe el valor: ");
+                    }
+                    case 14 -> {
+                        double primero = leerDoble(teclado, "Escribe el valor: ");
                         resultado = librasAKilogramos(primero);
                         System.out.println("El peso en kilogramos es: " + resultado);
-                        break;
-                    default:
+                    }
+                    case 0 -> {
+                        System.out.println();
+                        System.out.println("Saliendo de la calculadora. ¡Hasta luego!");
+                        System.out.println();
+                    }
+                    default ->
                         throw new AssertionError("Opción no válida. Prueba otra vez.");
                 }
-            } catch (AssertionError | ArithmeticException | NumberFormatException e) {
+            } catch (ArithmeticException e) {
                 System.out.println();
                 mostrarMensajeError(e.getMessage());
                 System.out.println();
@@ -152,7 +158,7 @@ public class Calculadora {
                 int numero = Integer.parseInt(teclado.nextLine());
                 return numero;
             } catch (NumberFormatException e) {
-                mostrarMensajeError("Error: Debes introducir un número entero.");
+                mostrarMensajeError("Debes introducir un número entero.");
             }
         }
     }
@@ -171,7 +177,7 @@ public class Calculadora {
                 double numero = Double.parseDouble(teclado.nextLine());
                 return numero;
             } catch (NumberFormatException e) {
-                System.out.println("Error: Debes introducir un número válido.");
+                mostrarMensajeError("Debes introducir un número válido.");
             }
         }
     }
@@ -328,7 +334,7 @@ public class Calculadora {
      * @return La distancia convertida a millas.
      */
     public static double kilometrosAMillas(double kilometros) {
-        return kilometros * 0.62;
+        return kilometros / KM_A_MILLAS;
     }
 
     /**
@@ -338,7 +344,7 @@ public class Calculadora {
      * @return La distancia convertida a kilómetros.
      */
     public static double millasAKilometros(double millas) {
-        return millas * 1.6;
+        return millas * KM_A_MILLAS;
     }
 
     /**
@@ -348,7 +354,7 @@ public class Calculadora {
      * @return El peso convertido a libras.
      */
     public static double kilogramosALibras(double kilogramos) {
-        return kilogramos * 2.2;
+        return kilogramos * LIBRAS_POR_KILOGRAMOS;
     }
 
     /**
@@ -358,7 +364,7 @@ public class Calculadora {
      * @return El peso convertido a kilogramos.
      */
     public static double librasAKilogramos(double libras) {
-        return libras / 2.2;
+        return libras / LIBRAS_POR_KILOGRAMOS;
     }
 
 }
