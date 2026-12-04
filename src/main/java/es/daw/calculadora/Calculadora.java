@@ -4,13 +4,33 @@ import java.util.Scanner;
 
 public class Calculadora {
 
+    /**
+     * Constante que representa el color rojo.
+     */
     public static final String ROJO = "\u001B[31m";
+
+    /**
+     * Constante que representa el color de fondo blanco.
+     */
     public static final String FONDO_BLANCO = "\u001B[47m";
+
+    /**
+     * Constante que representa el color de fondo blanco.
+     */
     public static final String RESET = "\u001B[0m";
 
+    /**
+     * Constante que representa la conversión de kilómetros a millas.
+     */
     public static final double KM_A_MILLAS = 1.60934;
+    /**
+     * Constante que representa la conversión de kilogramos a libras.
+     */
     public static final double LIBRAS_POR_KILOGRAMOS = 2.20462;
 
+    /**
+     * Array con las operaciones disponibles en la calculadora.
+     */
     private static final String[] OPERACIONES = {
         "1. Sumar",
         "2. Restar",
@@ -27,6 +47,13 @@ public class Calculadora {
         "13. Kilogramos a libras",
         "14. Libras a kilogramos"};
 
+    /**
+     * Método principal que ejecuta la calculadora. Muestra un menú de
+     * operaciones y permite al usuario seleccionar una opción para realizar
+     * cálculos.
+     *
+     * @param args
+     */
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         int opcion = 0;
