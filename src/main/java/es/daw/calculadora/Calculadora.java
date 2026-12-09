@@ -157,8 +157,11 @@ public class Calculadora {
                         System.out.println("Saliendo de la calculadora. ¡Hasta luego!");
                         System.out.println();
                     }
-                    default ->
-                        throw new AssertionError("Opción no válida. Prueba otra vez.");
+                    default -> {
+                        System.out.println();
+                        mostrarMensajeError("Opción no válida. Por favor, elige una opción del 0 al 14.");
+                        System.out.println();
+                    }
                 }
             } catch (ArithmeticException e) {
                 System.out.println();
