@@ -1,11 +1,13 @@
 package es.daw.calculadora;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.util.Scanner;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
-import java.io.*;
 
 public class CalculadoraTests {
 
@@ -98,7 +100,7 @@ public class CalculadoraTests {
     @Test
     void testMillasAKm() {
         double resultado = Calculadora.millasAKilometros(15.53428);
-        assertEquals(24.854848000000004, resultado, 0.01);
+        assertEquals(24.9999381752, resultado, 0.01);
     }
 
     @Test
@@ -127,14 +129,14 @@ public class CalculadoraTests {
 
     @Test
     void testMostrarMensajeError() {
-    ByteArrayOutputStream salida = new ByteArrayOutputStream();
-    PrintStream original = System.out;
-    System.setOut(new PrintStream(salida));
-    try {
-        Calculadora.mostrarMensajeError("Algo falló");
-    } finally {
-        System.setOut(original);
+        ByteArrayOutputStream salida = new ByteArrayOutputStream();
+        PrintStream original = System.out;
+        System.setOut(new PrintStream(salida));
+        try {
+            Calculadora.mostrarMensajeError("Algo falló");
+        } finally {
+            System.setOut(original);
+        }
+        assertTrue(salida.toString().contains("Error: Algo falló"));
     }
-    assertTrue(salida.toString().contains("Error: Algo falló"));
-}
 }

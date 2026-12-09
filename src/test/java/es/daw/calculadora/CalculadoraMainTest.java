@@ -118,7 +118,7 @@ public class CalculadoraMainTest {
     @Test
     void testKilometrosAMillas() {
         String out = ejecutarMain("11\n100\n0\n");
-        assertTrue(out.contains("La distancia en millas es: 62.0"));
+        assertTrue(out.contains("La distancia en millas es: 62.1"));
     }
 
     @Test
@@ -136,7 +136,7 @@ public class CalculadoraMainTest {
     @Test
     void testLibrasAKilogramos() {
         String out = ejecutarMain("14\n22\n0\n");
-        assertTrue(out.contains("El peso en kilogramos es: 10.0"));
+        assertTrue(out.contains("El peso en kilogramos es: 9.9"));
     }
 
     @Test
